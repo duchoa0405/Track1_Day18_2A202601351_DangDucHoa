@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gradient Descent — VLearn</title>
+<link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="course-tag">VLearn</span>
+      <h1>Bài 6: Gradient Descent</h1>
+    </div>
+    <div class="topbar-actions">
+      <button class="link-btn" onclick="location.reload()">🔄 Reset</button>
+      <a class="link-btn" href="index.html">↩ Về danh sách</a>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progress" style="width:40%"></div></div>
+
+  <div class="lesson-body">
+
+    <div class="video-placeholder">
+      <div class="play-icon">▶</div>
+      <span class="video-caption">Đang phát</span>
+      <span class="timestamp">12:47 / 30:10</span>
+    </div>
+
+    <div class="transcript">
+      <p>Ở phần trước, chúng ta đã biết Gradient Descent là thuật toán tối ưu giúp tìm bộ tham số
+        θ sao cho hàm mất mát J(θ) đạt giá trị nhỏ nhất, bằng cách liên tục cập nhật θ theo hướng
+        ngược với gradient.</p>
+
+      <p class="transcript-highlight" id="stuckPoint">
+        Để tính được gradient này, với mỗi tham số θᵢ, ta cần tính <strong>đạo hàm riêng
+        (partial derivative)</strong> ∂J/∂θᵢ — tức tốc độ thay đổi của J khi chỉ θᵢ thay đổi,
+        các tham số khác giữ nguyên. Sau đó ta cập nhật: θᵢ := θᵢ − α · ∂J/∂θᵢ.
+      </p>
+
+      <p class="locked" id="para3">
+        Lặp lại bước cập nhật này qua nhiều vòng, θ sẽ dần hội tụ về điểm mà J(θ) đạt cực tiểu —
+        đó chính là bộ tham số tối ưu mà mô hình cần học.
+      </p>
+    </div>
+
+    <div class="continue-row">
+      <button class="btn btn-primary" id="continueBtn" onclick="continueLesson()">Tiếp tục bài giảng →</button>
+    </div>
+    <div class="done-banner" id="doneBanner">✅ Đã tiếp tục bài giảng — tiến độ 55%.</div>
+  </div>
+
+  <!-- Critical interaction: AI diagnostic refresher -->
+  <button class="fab" onclick="openModal()">🤔 Tôi đang bị rối</button>
+
+  <div class="overlay" id="overlay">
+    <div class="modal-card">
+
+      <div id="stepQuestion">
+        <div class="modal-eyebrow">AI TUTOR</div>
+        <h3>Để hỗ trợ đúng chỗ, trả lời nhanh câu này nhé</h3>
+        <p style="font-size:13.5px; line-height:1.6; margin:0 0 12px;">
+          Nếu J(θ) có 2 tham số θ₁, θ₂, thì <strong>∂J/∂θ₁</strong> nghĩa là gì?
+        </p>
+        <div class="option-list" id="optionList">
+          <label class="option-item"><input type="radio" name="quiz" value="a"> Tốc độ thay đổi của J khi <em>cả</em> θ₁ và θ₂ cùng thay đổi</label>
+          <label class="option-item"><input type="radio" name="quiz" value="b"> Tốc độ thay đổi của J khi <em>chỉ</em> θ₁ thay đổi, θ₂ giữ nguyên</label>
+          <label class="option-item"><input type="radio" name="quiz" value="c"> Giá trị nhỏ nhất của hàm J</label>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" onclick="closeModal()">Đóng</button>
+          <button class="btn btn-primary" onclick="submitQuiz()">Gửi câu trả lời</button>
+        </div>
+      </div>
+
+      <div id="stepResult" style="display:none;">
+        <div class="modal-eyebrow">AI TUTOR</div>
+        <h3 id="resultTitle">📌 Đạo hàm riêng (Partial Derivative)</h3>
+        <div class="evidence-line" id="evidenceLine">
+          Dựa trên: vị trí bạn đang dừng (12:47 — đoạn nói về đạo hàm riêng) + câu trả lời vừa rồi.
+        </div>
+        <div class="summary-card" id="summaryCard">
+          Khi một hàm phụ thuộc nhiều biến, đạo hàm riêng theo một biến cho biết hàm thay đổi
+          <strong>nhanh cỡ nào nếu chỉ biến đó thay đổi</strong>, các biến còn lại giữ nguyên như hằng số.<br><br>
+          Ví dụ: J(θ₁,θ₂) = θ₁² + θ₂². Thì ∂J/∂θ₁ = 2θ₁ (coi θ₂ là hằng số).
+        </div>
+        <div class="uncertainty-note">⚠️ Đây là một khả năng dựa trên ngữ cảnh bài học, có thể chưa đúng 100% với chỗ bạn đang vướng.</div>
+        <div class="alt-chip-row">
+          <span style="font-size:12px;color:var(--muted);align-self:center;">Không đúng ý bạn?</span>
+          <button class="alt-chip" onclick="showAlt('Gradient là gì', 'Gradient là một vector gồm tất cả các đạo hàm riêng gộp lại — nó chỉ ra hướng mà hàm J tăng nhanh nhất, nên ta đi ngược hướng đó để giảm J.')">Gradient là gì</button>
+          <button class="alt-chip" onclick="showAlt('Learning rate α', 'α là hệ số quyết định mỗi bước cập nhật θ dài hay ngắn. α quá lớn dễ vọt qua điểm tối ưu, α quá nhỏ hội tụ rất chậm.')">Learning rate α</button>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" onclick="resetQuiz()">❌ Không đúng, chọn lại</button>
+          <button class="btn btn-primary" onclick="acceptAndReturn()">✅ Đã hiểu, quay lại bài</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function openModal(){
+      document.getElementById('overlay').classList.add('open');
+      document.getElementById('stuckPoint').classList.add('pulse');
+    }
+    function closeModal(){
+      document.getElementById('overlay').classList.remove('open');
+      document.getElementById('stuckPoint').classList.remove('pulse');
+    }
+    function submitQuiz(){
+      const chosen = document.querySelector('input[name="quiz"]:checked');
+      if(!chosen){ alert('Chọn một đáp án trước nhé.'); return; }
+      document.getElementById('stepQuestion').style.display = 'none';
+      document.getElementById('stepResult').style.display = 'block';
+    }
+    function resetQuiz(){
+      document.getElementById('stepResult').style.display = 'none';
+      document.getElementById('stepQuestion').style.display = 'block';
+      document.querySelectorAll('input[name="quiz"]').forEach(i => i.checked = false);
+      document.getElementById('resultTitle').textContent = '📌 Đạo hàm riêng (Partial Derivative)';
+      document.getElementById('summaryCard').innerHTML = `Khi một hàm phụ thuộc nhiều biến, đạo hàm riêng theo một biến cho biết hàm thay đổi
+        <strong>nhanh cỡ nào nếu chỉ biến đó thay đổi</strong>, các biến còn lại giữ nguyên như hằng số.<br><br>
+        Ví dụ: J(θ₁,θ₂) = θ₁² + θ₂². Thì ∂J/∂θ₁ = 2θ₁ (coi θ₂ là hằng số).`;
+    }
+    function showAlt(title, text){
+      document.getElementById('resultTitle').textContent = '📌 ' + title;
+      document.getElementById('summaryCard').innerHTML = text;
+    }
+    function acceptAndReturn(){
+      closeModal();
+      continueLesson();
+    }
+    function continueLesson(){
+      document.getElementById('para3').classList.add('revealed');
+      document.getElementById('progress').style.width = '55%';
+      document.getElementById('doneBanner').classList.add('show');
+      document.getElementById('continueBtn').disabled = true;
+      document.getElementById('continueBtn').style.opacity = '.5';
+    }
+  </script>
+
+  <!--
+  ANNOTATION (không hiện cho tester)
+  OPTION A — AI Tutor Diagnostic Refresher
+  We expect the tester to: bấm "Tôi đang bị rối", trả lời câu chẩn đoán, đọc tóm tắt, rồi tự bấm "Đã hiểu, quay lại bài".
+  Watch for: tester có đọc kỹ tóm tắt/evidence line hay bấm quay lại ngay không đọc; có thử nút "chọn lại" khi thấy sai không;
+             có nhận ra được đưa thẳng về đúng vị trí bài giảng (progress bump) không cần tự cuộn lại.
+  Do not explain: không nói trước AI sẽ hỏi gì, tóm tắt sẽ ra sao, hay nút nào sẽ xuất hiện.
+  -->
+</body>
+</html>

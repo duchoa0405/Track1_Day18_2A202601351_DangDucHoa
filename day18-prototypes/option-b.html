@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gradient Descent — VLearn</title>
+<link rel="stylesheet" href="shared.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="course-tag">VLearn</span>
+      <h1>Bài 6: Gradient Descent</h1>
+    </div>
+    <div class="topbar-actions">
+      <button class="link-btn" onclick="location.reload()">🔄 Reset</button>
+      <a class="link-btn" href="index.html">↩ Về danh sách</a>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progress" style="width:40%"></div></div>
+
+  <div class="lesson-body">
+
+    <div class="video-placeholder">
+      <div class="play-icon">▶</div>
+      <span class="video-caption">Đang phát</span>
+      <span class="timestamp">12:47 / 30:10</span>
+    </div>
+
+    <div class="transcript">
+      <p>Ở phần trước, chúng ta đã biết Gradient Descent là thuật toán tối ưu giúp tìm bộ tham số
+        θ sao cho hàm mất mát J(θ) đạt giá trị nhỏ nhất, bằng cách liên tục cập nhật θ theo hướng
+        ngược với gradient.</p>
+
+      <p class="transcript-highlight" id="stuckPoint">
+        Để tính được gradient này, với mỗi tham số θᵢ, ta cần tính <strong>đạo hàm riêng
+        (partial derivative)</strong> ∂J/∂θᵢ — tức tốc độ thay đổi của J khi chỉ θᵢ thay đổi,
+        các tham số khác giữ nguyên. Sau đó ta cập nhật: θᵢ := θᵢ − α · ∂J/∂θᵢ.
+      </p>
+
+      <p class="locked" id="para3">
+        Lặp lại bước cập nhật này qua nhiều vòng, θ sẽ dần hội tụ về điểm mà J(θ) đạt cực tiểu —
+        đó chính là bộ tham số tối ưu mà mô hình cần học.
+      </p>
+    </div>
+
+    <!-- Critical interaction: in-line self-check checkpoint -->
+    <div class="continue-row" id="continueRow">
+      <button class="btn btn-primary" id="continueBtn" onclick="triggerCheckpoint()">Tiếp tục bài giảng →</button>
+    </div>
+
+    <div class="checkpoint-card" id="checkpoint">
+      <p class="checkpoint-title">Đoạn vừa rồi bạn thấy thế nào?</p>
+      <p class="checkpoint-sub">Tự đánh giá của bạn — không chấm điểm, không lưu để xếp loại.</p>
+      <div class="checkpoint-choices">
+        <button class="mood-btn" onclick="chooseMood('clear')"><span class="emoji">🙂</span>Rõ</button>
+        <button class="mood-btn" onclick="chooseMood('fuzzy')"><span class="emoji">😐</span>Hơi rối</button>
+        <button class="mood-btn" onclick="chooseMood('lost')"><span class="emoji">😵</span>Chưa hiểu</button>
+      </div>
+
+      <div class="reassure-box" id="fuzzyBox">
+        💡 Nhắc nhanh: đạo hàm riêng = tốc độ thay đổi của J khi <strong>chỉ một</strong> tham số
+        thay đổi, các tham số khác coi như hằng số.
+        <div class="modal-actions" style="margin-top:10px;">
+          <button class="btn btn-primary" onclick="finishCheckpoint()">Tiếp tục</button>
+        </div>
+      </div>
+
+      <div class="reassure-box" id="lostBox">
+        📍 Đã đánh dấu lại đoạn giải thích phía trên — xem lại rồi bấm "Tiếp tục" khi sẵn sàng.
+        <div class="modal-actions" style="margin-top:10px;">
+          <button class="btn btn-primary" onclick="finishCheckpoint()">✅ Tiếp tục từ đây</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="done-banner" id="doneBanner">✅ Đã tiếp tục bài giảng — tiến độ 55%.</div>
+  </div>
+
+  <script>
+    function triggerCheckpoint(){
+      document.getElementById('continueRow').style.display = 'none';
+      document.getElementById('checkpoint').classList.add('open');
+      document.getElementById('checkpoint').scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    function chooseMood(mood){
+      document.getElementById('fuzzyBox').classList.remove('show');
+      document.getElementById('lostBox').classList.remove('show');
+      document.getElementById('stuckPoint').classList.remove('pulse');
+
+      if(mood === 'clear'){
+        finishCheckpoint();
+      } else if(mood === 'fuzzy'){
+        document.getElementById('fuzzyBox').classList.add('show');
+      } else {
+        document.getElementById('lostBox').classList.add('show');
+        document.getElementById('stuckPoint').classList.add('pulse');
+        document.getElementById('stuckPoint').scrollIntoView({behavior:'smooth', block:'center'});
+      }
+    }
+    function finishCheckpoint(){
+      document.getElementById('checkpoint').classList.remove('open');
+      document.getElementById('stuckPoint').classList.remove('pulse');
+      document.getElementById('para3').classList.add('revealed');
+      document.getElementById('progress').style.width = '55%';
+      document.getElementById('doneBanner').classList.add('show');
+    }
+  </script>
+
+  <!--
+  ANNOTATION (không hiện cho tester)
+  OPTION B — In-line Self-Check Checkpoint
+  We expect the tester to: bấm "Tiếp tục bài giảng", gặp checkpoint tự động bật, chọn 1 trong 3 mức độ hiểu trung thực.
+  Watch for: tester có chọn "Rõ" cho nhanh để bỏ qua dù thực ra còn rối không; có thực sự đọc lại đoạn được highlight
+             khi chọn "Chưa hiểu" không, hay chỉ bấm "Tiếp tục từ đây" ngay.
+  Do not explain: không nói trước checkpoint sẽ tự bật khi nào hay 3 mức nghĩa là gì.
+  -->
+</body>
+</html>
