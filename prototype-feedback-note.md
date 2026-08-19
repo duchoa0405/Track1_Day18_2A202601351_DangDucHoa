@@ -1,26 +1,29 @@
-# Prototype Feedback Note — phiên do tôi (Nguyễn Đặng Kỳ Anh) facilitate
+# Prototype Feedback Note — Phiên do Đặng Đức Hòa facilitate
 
-## Feedback Note 3 — Nguyễn Đặng Kỳ Anh
+## Feedback Note 1 — Đặng Đức Hòa (`2A202601351`)
 
-| Tester / Context | Phạm Khánh Linh (Sinh viên, thường xuyên học slide và tài liệu lý thuyết) |
+| Tester / Context | Cao Nhật Minh (Sinh viên, thường xuyên tự học online các môn kỹ thuật, và bài học trên trường trong giảng đường nhiều sinh viên) |
 |---|---|
 
 | Observation | Note |
 |---|---|
-| **First action** | **A:** Bấm ngay nút trợ giúp.<br>**B:** Bấm chọn trạng thái nhưng nhận xét bấm xong không thấy giải quyết được gì.<br>**C:** Bấm tuần tự vào từng mục kiến thức tiên quyết trên thanh sidebar. |
-| **Chỗ dừng, do dự hoặc hiểu sai** | **Option A:** Thắc mắc tương tự tester 1: "Sao AI không hỏi mình đang kẹt ở từ nào mà đã vội kết luận?" — muốn AI hỏi trước rồi mới đưa bài học.<br>**Option B:** Cảm thấy không có giá trị thực tế vì tua lại vẫn không hiểu, vẫn phải ghi chú từ khóa để cuối buổi ra hỏi chatbot bên ngoài.<br>**Option C:** Góp ý về phạm vi: "Nếu bài lý thuyết mà tóm tắt hết sạch ở sidebar thì người học lười nghe giảng mất; chỉ nên tóm tắt theo từng slide/phân đoạn thôi". |
-| **Evidence được đọc hay bỏ qua** | **A:** Có đọc phần tóm tắt.<br>**B:** Hoàn toàn lướt qua.<br>**C:** Đọc kỹ và so sánh với nội dung bài học. |
-| **Cách tester sửa hoặc lấy lại control** | Thao tác đóng mở popup và quay về luồng video diễn ra mượt mà ở cả 3 phương án. |
-| **Option được chọn** | **Option A** |
-| **Lý do và trade-off** | Chọn A vì giải quyết vấn đề ngay tại chỗ giúp không bị đứt mạch học, với điều kiện AI phải chịu khó lắng nghe và hỏi người học trước khi đưa giải pháp. |
-| **Evidence chống lại kỳ vọng** | **Option A:** Tiếp tục xuất hiện yêu cầu AI phải tương tác mở thay vì đưa câu hỏi chẩn đoán đóng.<br>**Option C:** Việc hiển thị toàn bộ kiến thức cùng lúc có thể làm giảm động lực theo dõi bài giảng chi tiết. |
-
-**Phân tích 4 lớp:**
-* **OBSERVED:** Tester chọn A vì khả năng xử lý tại chỗ; đồng thời chỉ ra Option B hoàn toàn vô dụng nếu không có nội dung cứu trợ; góp ý Option C nên chia nhỏ theo từng slide thay vì gom cả bài.
-* **INTERPRETED:** Việc 2/3 tester độc lập (Minh, Linh) cùng phàn nàn về việc AI "chưa hỏi đã trả lời" khẳng định đây là một điểm nghẽn trải nghiệm (UX breakdown) thực sự của Option A.
-* **DECIDED — NEXT CHANGE:** Thu gọn phạm vi hiển thị kiến thức tiên quyết của Option C theo từng phân đoạn bài giảng; nâng cấp Option A thành đối thoại gợi mở 2 chiều.
-* **STILL UNPROVEN:** Liệu Option C chia theo slide có thực sự hiệu quả hơn cho các bài học thực hành so với bài học lý thuyết thuần túy hay không.
+| **First action** | Cả 3 option đều thao tác dứt khoát không do dự: Ở A bấm ngay nút cứu trợ, ở B bấm chọn trạng thái ngay khi hiện, ở C bấm liên tục vào từng chip khái niệm — độ tương tác (engagement) tự nhiên cao nhất ở C. |
+| **Chỗ dừng, do dự hoặc hiểu sai** | **Option A:** Bạn khựng lại thắc mắc: *"Ủa sao AI biết mình đang vướng cái gì mà tự nhiên quăng ra câu hỏi trắc nghiệm cố định này?"* — cảm giác AI chưa thực sự hiểu mình.<br>**Option B:** Thấy việc chọn *"Chưa hiểu"* rồi bị tua lại video không giải quyết được gốc rễ: *"Đã không hiểu rồi thì tua lại nghe tiếp vẫn không hiểu, cuối cùng vẫn phải mở tab ngoài hỏi Gemini"*.<br>**Option C:** Đọc tóm tắt nhanh thấy tiện, nhưng có lo ngại: *"Nếu bị hổng kiến thức quá nặng thì đọc tóm tắt 1 phút chắc không ngấm nổi"*. |
+| **Evidence được đọc hay bỏ qua** | **A:** Có đọc kỹ tóm tắt AI trả về.<br>**B:** Bỏ qua nội dung recap tĩnh.<br>**C:** Đọc rất kỹ từng thẻ tóm tắt khái niệm. |
+| **Cách tester sửa hoặc lấy lại control** | Cả 3 option đều tìm thấy và bấm nút quay lại bài học rất nhanh, nút bấm rõ ràng trực quan. |
+| **Option được chọn** | **Option C** |
+| **Lý do và trade-off** | Thích xem trước toàn bộ kiến thức nền để chủ động chuẩn bị tâm lý trước khi vào bài; nếu hổng nhẹ thì đọc lướt 1 phút là hiểu ngay, tiết kiệm thời gian hơn nhiều so với việc phải ngồi trả lời quiz của AI (A) hay tự chấm cảm giác của mình (B). |
+| **Evidence chống lại kỳ vọng** | **Option A:** Tester kỳ vọng AI phải thông minh hơn, tức là phải hỏi xem bạn đang vướng ở đâu trước chứ không phải áp đặt câu hỏi có sẵn.<br>**Option B:** Không giúp chặn được việc chuyển tab, tester vẫn quay lại thói quen cũ là note keyword ra ngoài để tra Google/Gemini.<br>**Option C:** Không có. |
 
 ---
 
-*Ghi chú:* Đây là phiên do chính tôi facilitate. Hai Feedback Note còn lại (Feedback Note 1 — Đặng Đức Hòa với tester Cao Nhật Minh; Feedback Note 2 — Nguyễn Đức Anh với tester Dương Văn Vũ) nằm trong [README.md](README.md#chặng-6-test-3-người-khác-nhau) và [group-feedback-synthesis.md](group-feedback-synthesis.md), dùng chung để tổng hợp pattern nhóm.
+### Phân tích 4 lớp:
+
+* **OBSERVED:** Tester chọn C; thao tác nhanh ở cả 3 bản; phàn nàn rõ ràng rằng A *"chưa lắng nghe đã hỏi"* và B *"không giải quyết được gốc rễ, vẫn phải bật tab ngoài hỏi Gemini"*.
+* **INTERPRETED:** Luồng hỏi trắc nghiệm cố định của A bị người học cảm thấy máy móc, thiếu tính cá nhân hóa. Option B thất bại đúng điểm yếu cốt tử: chỉ ghi nhận cảm xúc chứ không cung cấp nội dung gỡ rối, khiến người học vẫn tốn chi phí chuyển ngữ cảnh (switching cost).
+* **DECIDED — NEXT CHANGE:** Bổ sung bước AI hỏi mở ngắn gọn trước khi đưa quiz ở Option A; tính tới việc gộp phần giải thích của A vào nhánh *"Chưa hiểu"* của Option B.
+* **STILL UNPROVEN:** Liệu tóm tắt ngắn 1 phút ở Option C có thực sự đủ cứu học viên khi họ gặp lỗ hổng kiến thức quá lớn hay không.
+
+---
+
+*Ghi chú:* Đây là phiên do chính tôi (Đặng Đức Hòa) facilitate.
