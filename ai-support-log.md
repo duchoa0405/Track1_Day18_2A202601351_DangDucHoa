@@ -1,12 +1,16 @@
-# AI Support Log — Nguyễn Đặng Kỳ Anh (`2A202601501`)
+### 1. Đặng Đức Hòa (`2A202601351`) — Option A (AI Tutor)
 
-## Làm Option C (Prerequisite Map)
+* **AI đã giúp tôi ở đâu?**  
+  * AI hỗ trợ viết mã HTML/JS cho khung hội thoại của AI Tutor trên prototype.
+  * Sinh nhanh nội dung dữ liệu giả định (canned AI output) cho câu hỏi chẩn đoán và đoạn tóm tắt khái niệm *Đạo hàm riêng*.
 
-**AI đã giúp tôi ở đâu?**
-AI giúp thiết kế cấu trúc CSS thanh Sidebar, dàn các chip kiến thức tiên quyết và rà soát lại bảng Human–AI Decision Table để đảm bảo 3 options phân tách rõ ràng với nhau, mỗi option có 1 lợi thế ưu điểm riêng — tuy không hoàn hảo nhưng cũng giúp tôi định hình rõ ràng hơn về cả 3 option này.
+* **AI sai, hời hợt hoặc làm các options giống nhau ở đâu?**  
+  * Ban đầu AI sinh ra đoạn giải thích quá dài dòng như một bài giảng hoàn chỉnh, đồng thời đề xuất bắt người học làm tận 3 câu trắc nghiệm phức tạp, làm mất hoàn toàn tính "cứu nguy nhanh tại chỗ" của Option A.
+  * AI Tutor của tôi bị lỗi hiển thị và bị không hợp lý ở chỗ: khi chọn vào cần trợ giúp thì lại bắt người dùng trả lời luôn, chưa hỏi người dùng cần biết thông tin gì hay chưa hiểu thông tin gì.
+  * Kể cả khi fix lỗi làm tận 3 câu trắc nghiệm xuống còn 1 câu thì việc vẫn đặt ra câu hỏi ép người dùng trả lời vẫn làm người dùng bị miss các kiến thức của bài học.
 
-**AI sai, hời hợt hoặc làm các options giống nhau ở đâu?**
-AI viết phần tóm tắt ở Sidebar quá chung chung và tóm tắt của bài học quá dài khiến nhiều người sẽ không đọc. Khi tôi yêu cầu lại thì AI lại giải thích quá chi tiết toàn bộ bài giảng ở đầu bài học, dẫn đến người học khi đọc mỗi cái tóm tắt ở sidebar mà bỏ qua phần tóm tắt chi tiết ở dưới sẽ bị mất các kiến thức nền tảng hoặc quá trình suy luận của bài học. Ngoài ra tôi cũng muốn AI có thể phân chia các chip kiến thức tiên quyết theo từng slide cụ thể thay vì trải dài cả bài.
-
-**Tôi đã tự sửa hoặc quyết định lại điều gì?**
-Tôi đã sửa lại các thẻ tóm tắt thành dạng vi mô (micro-summary 1 phút), chỉ nêu định nghĩa nền tảng và công thức then chốt; đồng thời sau khi nhận feedback từ tester Linh, tôi đã yêu cầu AI chia các chip kiến thức tiên quyết theo từng slide cụ thể thay vì trải dài cả bài.
+* **Tôi đã tự sửa hoặc quyết định lại điều gì?**  
+  * Tôi đã chủ động cắt gọt nội dung tóm tắt xuống còn 3 dòng cốt lõi, giới hạn chỉ còn 1 câu hỏi tương tác ngắn 15 giây.
+  * Sau khi test thực tế, tôi đã quyết định:
+    * **Hướng 1 (Ưu tiên):** Bỏ hẳn bước trắc nghiệm ép buộc để AI giải thích trực tiếp cho người học.
+    * **Hướng 2:** Có thể hỏi trước người dùng cần gì rồi mới đặt 1 câu hỏi, hoặc khi có câu trả lời của người dùng thì mới đưa ra phản hồi giải thích.
