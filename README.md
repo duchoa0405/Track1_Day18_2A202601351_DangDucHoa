@@ -1,8 +1,8 @@
 # Track 1 - Day 17: Finding and Validating Pain Points
 
 ## 1. Thông tin cá nhân và nhóm
-* **MHV:** 2A202601501
-* **Họ tên:** Nguyễn Đặng Kỳ Anh
+* **MHV:** 2A202601063
+* **Họ tên:** Nguyễn Đức Anh
 * **Tên nhóm:** chim sẻ đi nắng
 * **Thành viên:**
   * Đặng Đức Hòa - `2A202601351`
@@ -214,17 +214,6 @@ Nhóm lựa chọn 3 hướng giải quyết:
 
 ## AI SUPPORT LOG
 
-### 1. Đặng Đức Hòa (`2A202601351`) — Option A (AI Tutor)
-* **AI đã giúp tôi ở đâu?**  
-  AI hỗ trợ viết mã HTML/JS cho khung hội thoại của AI Tutor trên prototype và sinh nhanh nội dung dữ liệu giả định (canned AI output) cho câu hỏi chẩn đoán và đoạn tóm tắt khái niệm *Đạo hàm riêng*.
-* **AI sai, hời hợt hoặc làm các options giống nhau ở đâu?**  
-  Ban đầu AI sinh ra đoạn giải thích quá dài dòng như một bài giảng hoàn chỉnh, đồng thời đề xuất bắt người học làm tận 3 câu trắc nghiệm phức tạp, làm mất hoàn toàn tính "cứu nguy nhanh tại chỗ" của Option A. 
-  AI tutor của tôi bị lỗi hiển thị và bị không hợp lý ở chỗ khi chọn vào cần trợ giúp thì lại bắt người dùng trả lời luôn chưa hỏi người dùng cần biết thông tin gì, hay chưa hiểu thông tin gì. kể cả khi fix lỗi làm tận 3 câu trắc nghiệm thì vẫn đặt ra 1 câu hỏi để người dùng trả lời làm người dùng bị miss các kiến thức của bài học.
-* **Tôi đã tự sửa hoặc quyết định lại điều gì?**  
-  Tôi đã chủ động cắt gọt nội dung tóm tắt xuống còn 3 dòng cốt lõi, giới hạn chỉ còn 1 câu hỏi tương tác ngắn 15 giây, và sau khi test thực tế đã quyết định bỏ hẳn bước trắc nghiệm ép buộc để AI giải thích trực tiếp cho người học. hoặc hướng thứ 2 là có thể hỏi trước người dùng cần gì rồi mới đặt 1 câu hỏi hoặc khi có câu trả lời của người dùng thì mới trả lời.
-
----
-
 ### 2. Nguyễn Đức Anh (`2A202601063`) — Option B (In-line Self-Check)
 * **AI đã giúp tôi ở đâu?**  
   AI giúp viết logic JavaScript cho điểm dừng Checkpoint tự động bật lên khi video chạy đến giây thứ 45 và điều hướng tua ngược video lại 15 giây khi người học chọn *"Chưa hiểu"*.
@@ -232,15 +221,4 @@ Nhóm lựa chọn 3 hướng giải quyết:
   AI có xu hướng gợi ý nhét thêm chatbot thông minh vào giải thích ngay trong Checkpoint của Option B, làm Option B bị trùng lặp cơ chế với option A, tôi muốn mỗi option đều khác nhau nhưng mà AI lại cứ muốn cả 3 option hỗ trợ cho nhau. THỰC RA TÔI MUỐN VỪA TUA LẠI CẢ VIDEO VÀ CẢ PHẦN GIẢI THÍCH NHANH Ở DƯỚI LUÔN, NHƯNG MÀ AI CHƯA GIÚP TÔI LÀM ĐƯỢC TUA NGƯỢC VIDEO.
 * **Tôi đã tự sửa hoặc quyết định lại điều gì?**  
   Tôi kiên quyết giữ Option B là phương án thuần **Non-AI (UI check-in)** đơn giản với 3 nút bấm tường minh để kiểm tra đúng giả thuyết về hành vi tự phản chiếu của người học mà không bị nhiễu bởi yếu tố AI. Tôi xác định không cần AI vào option B
-
----
-
-### 3. Nguyễn Đặng Kỳ Anh (`2A202601501`) — Option C (Prerequisite Map)
-* **AI đã giúp tôi ở đâu?**  
-  AI giúp thiết kế cấu trúc CSS thanh Sidebar, dàn các chip kiến thức tiên quyết và rà soát lại bảng Human–AI Decision Table để đảm bảo 3 options phân tách rõ ràng 3 option với nhau, mỗi option có 1 lợi thế ưu điển riêng, tuy không hoàn hảo nhưng cũng giúp tôi định hình rõ ràng hơn về cả 3 option này.
-* **AI sai, hời hợt hoặc làm các options giống nhau ở đâu?**  
-  AI viết phần tóm tắt ở Sidebar quá chung chung và tóm tắt của bài học quá là dài khiến nhiều người sẽ không đọc. Khi tôi yêu cầu lại thì lại giải thích quá chi tiết toàn bộ bài giảng ở đầu bài học dẫn đến người học khi đọc mỗi cái tóm tắt ở sidebar mà bỏ qua phần tóm tắt chi tiết ở dưới sẽ bị mất các kiến thức nền tảng hoặc quá trình suy luận của bài học.ngoài ra tôi cũng muốn AI có thể phân chia các chip kiến thức tiên quyết theo từng slide cụ thể thay vì trải dài cả bài.
-* **Tôi đã tự sửa hoặc quyết định lại điều gì?**  
-  Tôi đã sửa lại các thẻ tóm tắt thành dạng vi mô (micro-summary 1 phút), chỉ nêu định nghĩa nền tảng và công thức then chốt; đồng thời sau khi nhận feedback từ tester Linh, tôi đã yêu cầu AI chia các chip kiến thức tiên quyết theo từng slide cụ thể thay vì trải dài cả bài.
-
 
